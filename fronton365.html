@@ -1,0 +1,1665 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frontón 365 - Apuestas La Liga</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #333333;
+            --header-bg: #126e51;
+            --text-color: #dedede;
+            --accent-color: #ffdf1b;
+            --secondary-bg: #3e3e3e;
+            --hover-bg: #555555;
+            --border-color: #555;
+            --font-family: 'Roboto', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--font-family);
+            font-size: 13px;
+            line-height: 1.4;
+        }
+
+        /* Header */
+        .site-header {
+            background-color: var(--header-bg);
+            padding: 0 20px;
+            height: 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        .user-balance {
+            font-weight: 700;
+            color: var(--accent-color);
+            font-size: 1.1rem;
+        }
+
+        /* Layout */
+        .main-container {
+            display: grid;
+            grid-template-columns: 200px 1fr 320px;
+            gap: 15px;
+            padding: 15px;
+            max-width: 1400px;
+            margin: 0 auto;
+            min-height: calc(100vh - 50px);
+        }
+
+        /* Sidebar Nav */
+        .sidebar-nav {
+            background-color: var(--secondary-bg);
+            padding: 10px;
+            border-radius: 4px;
+        }
+
+        .sidebar-nav h3 {
+            padding: 5px 10px;
+            color: #aaa;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .sidebar-nav li {
+            padding: 10px;
+            border-bottom: 1px solid #4a4a4a;
+            color: #ccc;
+            cursor: pointer;
+            list-style: none;
+        }
+
+        .sidebar-nav li:hover,
+        .sidebar-nav li.active {
+            color: var(--accent-color);
+            background-color: #444;
+        }
+
+        /* Match List */
+        .matches-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .matches-header h2 {
+            font-size: 1.1rem;
+        }
+
+        .matches-header .date {
+            color: #888;
+            font-size: 0.85rem;
+        }
+
+        .jornada-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #2c2c2c;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 4px;
+        }
+
+        .jornada-nav button {
+            background: #444;
+            border: none;
+            color: white;
+            padding: 5px 15px;
+            cursor: pointer;
+            border-radius: 3px;
+        }
+
+        .jornada-nav button[disabled] {
+            opacity: 0.3;
+            pointer-events: none;
+        }
+
+        .match-card {
+            background-color: var(--secondary-bg);
+            margin-bottom: 8px;
+            padding: 12px;
+            border-radius: 4px;
+            display: grid;
+            grid-template-columns: 1fr 180px;
+            align-items: center;
+            gap: 10px;
+            transition: background 0.2s;
+        }
+
+        .match-card:hover {
+            background-color: #454545;
+        }
+
+        .clickable-info {
+            cursor: pointer;
+        }
+
+        .match-time {
+            color: #888;
+            font-size: 0.85rem;
+            margin-top: 2px;
+        }
+
+        .more-markets {
+            color: var(--accent-color);
+            font-size: 0.8rem;
+            margin-top: 4px;
+        }
+
+        .odds-container {
+            display: flex;
+            gap: 2px;
+        }
+
+        .odd-btn {
+            flex: 1;
+            background: #505050;
+            border: none;
+            color: var(--accent-color);
+            padding: 8px 4px;
+            cursor: pointer;
+            font-weight: 700;
+            border-radius: 2px;
+            text-align: center;
+            line-height: 1.2;
+            font-size: 0.85rem;
+        }
+
+        .odd-btn:hover {
+            background: #606060;
+            color: #fff;
+        }
+
+        .odd-btn.selected {
+            background: #dedede;
+            color: #333;
+        }
+
+        .odd-btn.small {
+            font-size: 0.8rem;
+            padding: 4px 8px;
+            flex: none;
+            width: auto;
+        }
+
+        /* Match Detail */
+        .match-detail-header {
+            margin-bottom: 20px;
+            border-bottom: 1px solid #555;
+            padding-bottom: 10px;
+        }
+
+        .back-btn {
+            background: none;
+            border: none;
+            color: #aaa;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .back-btn:hover {
+            color: white;
+        }
+
+        .detail-teams h1 {
+            font-size: 1.3rem;
+        }
+
+        .detail-teams p {
+            color: #888;
+            margin-top: 4px;
+        }
+
+        .markets-container {
+            margin-top: 10px;
+        }
+
+        .market-group {
+            background-color: var(--secondary-bg);
+            margin-bottom: 15px;
+            padding: 15px;
+            border-radius: 4px;
+        }
+
+        .market-group h3 {
+            border-left: 3px solid var(--accent-color);
+            padding-left: 10px;
+            margin-bottom: 15px;
+            font-size: 1rem;
+            color: #fff;
+            background: #2c2c2c;
+            padding: 8px 10px;
+        }
+
+        .odds-row {
+            display: flex;
+            gap: 5px;
+        }
+
+        /* Goals / Tables */
+        .goals-grid-header,
+        .goals-row {
+            display: grid;
+            grid-template-columns: 100px 1fr 1fr;
+            gap: 10px;
+            align-items: center;
+            text-align: center;
+            padding: 5px 0;
+        }
+
+        .goals-grid-header {
+            font-weight: bold;
+            color: #aaa;
+            border-bottom: 1px solid #555;
+            margin-bottom: 5px;
+        }
+
+        .line-val {
+            font-weight: bold;
+            color: #fff;
+        }
+
+        /* Scorers */
+        .scorers-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 10px;
+        }
+
+        .scorer-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #333;
+            padding: 8px;
+            border-radius: 3px;
+        }
+
+        /* Bet Slip */
+        .bet-slip-container {
+            background-color: var(--secondary-bg);
+            border-radius: 4px;
+            padding: 10px;
+            height: fit-content;
+            position: sticky;
+            top: 65px;
+        }
+
+        .bet-slip-header {
+            font-weight: 700;
+            font-size: 1rem;
+            color: #fff;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .bet-tabs {
+            display: flex;
+            margin-bottom: 10px;
+            background: #222;
+            border-radius: 4px 4px 0 0;
+            overflow: hidden;
+        }
+
+        .tab-btn {
+            flex: 1;
+            background: #222;
+            border: none;
+            color: #888;
+            padding: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.85rem;
+        }
+
+        .tab-btn.active {
+            background: var(--header-bg);
+            color: white;
+        }
+
+        .bet-item {
+            position: relative;
+            background: #fff;
+            color: #333;
+            padding: 10px;
+            margin-bottom: 8px;
+            border-radius: 3px;
+        }
+
+        .bet-item input {
+            margin-top: 5px;
+            padding: 5px;
+            width: 60%;
+            border: 1px solid #ccc;
+            font-size: 1rem;
+        }
+
+        .remove-bet {
+            position: absolute;
+            top: 5px;
+            right: 8px;
+            background: none;
+            border: none;
+            color: #999;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        .remove-bet:hover {
+            color: #d32f2f;
+        }
+
+        .potential-return {
+            color: #126e51;
+            font-weight: bold;
+            margin-top: 4px;
+            font-size: 0.85rem;
+        }
+
+        .combined-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+            color: #fff;
+        }
+
+        #combined-stake {
+            width: 100%;
+            padding: 8px;
+            background: #fff;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            font-size: 1rem;
+            margin-bottom: 8px;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            color: #fff;
+            margin-bottom: 4px;
+        }
+
+        .total-return {
+            color: var(--accent-color);
+            font-weight: bold;
+            font-size: 1rem;
+            margin-bottom: 4px;
+        }
+
+        .place-bet-btn {
+            width: 100%;
+            background: var(--accent-color);
+            border: none;
+            padding: 15px;
+            font-weight: 800;
+            font-size: 1.1rem;
+            color: #333;
+            cursor: pointer;
+            margin-top: 10px;
+            border-radius: 3px;
+        }
+
+        .place-bet-btn:hover {
+            background: #ffe64c;
+        }
+
+        /* My Bets Styles */
+        .my-bet-card {
+            background-color: var(--secondary-bg);
+            border-radius: 4px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-left: 4px solid #aaa;
+        }
+
+        .bet-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+            color: #bbb;
+        }
+
+        .bet-status.pending {
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+
+        .bet-type-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #888;
+            margin-bottom: 5px;
+        }
+
+        .bet-sel-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 4px 0;
+            border-bottom: 1px solid #505050;
+        }
+
+        .bet-sel-row:last-child {
+            border-bottom: none;
+        }
+
+        .bet-footer {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid #555;
+        }
+
+        /* Login overlay */
+        .user-btn {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            background: #333;
+            color: white;
+            border: 1px solid #555;
+            border-radius: 4px;
+            transition: all 0.2s;
+            width: 100%;
+            font-family: var(--font-family);
+        }
+
+        .user-btn:hover {
+            background: #126e51;
+            border-color: #126e51;
+            transform: scale(1.03);
+        }
+
+        .admin-btn {
+            background: #444 !important;
+            color: #aaa !important;
+            font-size: 1rem !important;
+            padding: 10px 20px !important;
+        }
+
+        .admin-btn:hover {
+            background: #666 !important;
+            color: white !important;
+            border-color: #666 !important;
+            transform: none !important;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .main-container {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar-nav {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="app">
+        <header id="header" class="site-header"></header>
+
+        <div class="main-container">
+            <aside id="sidebar-nav" class="sidebar-nav">
+                <h3>Deportes</h3>
+                <ul>
+                    <li onclick="window.location.hash=''" class="active">Fútbol - La Liga</li>
+                </ul>
+                <h3 style="margin-top:20px;">Usuario</h3>
+                <ul>
+                    <li onclick="window.location.hash='#my-bets'">Mis Apuestas</li>
+                </ul>
+            </aside>
+
+            <main id="main-content" class="content-area">
+                <div class="matches-header">
+                    <h2>La Liga - Jornada 23</h2>
+                    <span class="date">Feb 2026</span>
+                </div>
+                <div id="match-list" class="match-list"></div>
+            </main>
+
+            <aside id="bet-slip" class="bet-slip-container"></aside>
+        </div>
+    </div>
+
+<script>
+// ===================== DATA.JS =====================
+const teams = [
+    { name: "Athletic Club", tier: 2.1 },
+    { name: "Atlético de Madrid", tier: 1.2 },
+    { name: "CA Osasuna", tier: 3.0 },
+    { name: "RC Celta", tier: 3.2 },
+    { name: "Deportivo Alavés", tier: 3.8 },
+    { name: "Elche CF", tier: 4.2 },
+    { name: "FC Barcelona", tier: 1.1 },
+    { name: "Getafe CF", tier: 3.5 },
+    { name: "Girona FC", tier: 2.2 },
+    { name: "Levante UD", tier: 4.0 },
+    { name: "Rayo Vallecano", tier: 3.4 },
+    { name: "RCD Espanyol", tier: 3.9 },
+    { name: "RCD Mallorca", tier: 3.3 },
+    { name: "Real Betis", tier: 2.3 },
+    { name: "Real Madrid", tier: 1.0 },
+    { name: "Real Oviedo", tier: 4.5 },
+    { name: "Real Sociedad", tier: 2.0 },
+    { name: "Sevilla FC", tier: 2.4 },
+    { name: "Valencia CF", tier: 2.5 },
+    { name: "Villarreal CF", tier: 2.2 }
+];
+
+const players = {
+    "Real Madrid": ["Vinicius Jr", "Mbappé", "Bellingham", "Rodrygo", "Valverde", "Tchouameni", "Carvajal", "Militao", "Rudiger"],
+    "FC Barcelona": ["Lamine Yamal", "Lewandowski", "Pedri", "Raphinha", "Gavi", "F. De Jong", "Balde", "Araujo", "Kounde"],
+    "Atlético de Madrid": ["Griezmann", "J. Alvarez", "Koke", "Llorente", "Sorloth", "R. De Paul", "Lino", "Gimenez", "Oblak (GK)"],
+    "Athletic Club": ["I. Williams", "N. Williams", "Sancet", "Guruzeta", "Berenguer", "Vivian", "Yuri", "Unai Simon (GK)", "Paredes"],
+    "Real Sociedad": ["Oyarzabal", "Kubo", "Zubimendi", "Brais", "Barrenetxea", "Sadiq", "Le Normand", "Traore", "Remiro (GK)"],
+    "Girona FC": ["Tsygankov", "Misehouy", "Y. Herrera", "Portu", "Stuani", "Blind", "Miguel", "Gazzaniga (GK)", "David Lopez"],
+    "Real Betis": ["Isco", "Vitor Roque", "Fekir", "Fornals", "Bakambu", "Ez Abde", "Bartra", "Bellerin", "Rui Silva (GK)"],
+    "Sevilla FC": ["Isaac Romero", "Lukebakio", "Sow", "Ocampos", "Suso", "Navas", "Badé", "Nyland (GK)", "Gudelj"],
+    "Valencia CF": ["Hugo Duro", "Javi Guerra", "Pepelu", "Diego Lopez", "Almeida", "Gayà", "Mosquera", "Mamardashvili (GK)", "Thierry"],
+    "Villarreal CF": ["Gerard Moreno", "Baena", "Yeremy Pino", "Barry", "Terrats", "Parejo", "Foyth", "Pedraza", "Albiol"],
+    "RC Celta": ["Aspas", "Douvikas", "Mingueza", "Bamba", "Larsen", "Sven", "Beltrán", "Guaita (GK)", "Aidoo"],
+    "CA Osasuna": ["Budimir", "Aimar Oroz", "Moncayola", "Moi Gomez", "Torró", "Ruben Garcia", "David Garcia", "Herrera (GK)", "Cruz"],
+    "RCD Mallorca": ["Muriqi", "Darder", "Dani Rodriguez", "Larin", "Abdón", "Raillo", "Maffeo", "Greif (GK)", "Costa"],
+    "Rayo Vallecano": ["Isi Palazon", "Camello", "Alvaro Garcia", "Trejo", "De Frutos", "Balliu", "Lejeune", "Dimitrievski (GK)", "Mumin"],
+    "Getafe CF": ["Greenwood", "Mayoral", "Milla", "Djene", "Aleña", "Latasa", "Alderete", "Soria (GK)", "Rico"],
+    "Deportivo Alavés": ["Samu Omorodion", "Kike Garcia", "Guridi", "Rioja", "Hagi", "Gorosabel", "Duarte", "Sivera (GK)", "Abqar"],
+    "RCD Espanyol": ["Puado", "Braithwaite", "Melamed", "Darder", "Pere Milla", "Cabrera", "Oliván", "Pacheco (GK)", "Gomez"],
+    "Elche CF": ["Nico Castro", "Plano", "Donald", "Bigas", "Mourad", "Morente", "Clerc", "Dituro (GK)", "Mario"],
+    "Levante UD": ["Bouldini", "Pablo Martinez", "Kochorashvili", "Ivan Romero", "Lozano", "Vezo", "Postigo", "Fernandez (GK)", "Munoz"],
+    "Real Oviedo": ["Alemao", "Cazorla", "Colombatto", "Seoane", "Viti", "Calvo", "Luengo", "Braat (GK)", "Pomares"]
+};
+
+const J23_START = new Date("2026-02-06T21:00:00");
+
+const jornada23Fixtures = [
+    { home: "RC Celta", away: "CA Osasuna", timeOffset: 0 },
+    { home: "Rayo Vallecano", away: "Real Oviedo", timeOffset: 17 * 3600 * 1000 },
+    { home: "FC Barcelona", away: "RCD Mallorca", timeOffset: 19.25 * 3600 * 1000 },
+    { home: "Sevilla FC", away: "Girona FC", timeOffset: 21.5 * 3600 * 1000 },
+    { home: "Real Sociedad", away: "Elche CF", timeOffset: 24 * 3600 * 1000 },
+    { home: "Deportivo Alavés", away: "Getafe CF", timeOffset: 41 * 3600 * 1000 },
+    { home: "Athletic Club", away: "Levante UD", timeOffset: 43.25 * 3600 * 1000 },
+    { home: "Atlético de Madrid", away: "Real Betis", timeOffset: 45.5 * 3600 * 1000 },
+    { home: "Valencia CF", away: "Real Madrid", timeOffset: 48 * 3600 * 1000 },
+    { home: "Villarreal CF", away: "RCD Espanyol", timeOffset: 72 * 3600 * 1000 }
+];
+
+function generateMatch(jornada, id, teamHomeStr, teamAwayStr, date) {
+    const teamHome = teams.find(t => t.name === teamHomeStr) || { tier: 3 };
+    const teamAway = teams.find(t => t.name === teamAwayStr) || { tier: 3 };
+
+    let tierDiff = teamAway.tier - teamHome.tier;
+    const homeAdvantage = 0.4;
+    const totalAdvantage = tierDiff + homeAdvantage;
+
+    let probHome = 0.38 + (totalAdvantage * 0.14);
+    let probDraw = 0.28 - (Math.abs(totalAdvantage) * 0.04);
+
+    if (probHome > 0.85) probHome = 0.85;
+    if (probHome < 0.10) probHome = 0.10;
+    if (probDraw < 0.10) probDraw = 0.10;
+    let probAway = 1 - probHome - probDraw;
+    if (probAway < 0.05) probAway = 0.05;
+
+    const totalProb = probHome + probDraw + probAway;
+    probHome /= totalProb;
+    probDraw /= totalProb;
+    probAway /= totalProb;
+
+    const margin = 1.055;
+    const oddHome = (1 / probHome) * margin;
+    const oddDraw = (1 / probDraw) * margin;
+    const oddAway = (1 / probAway) * margin;
+
+    const odd1X = 1 / ((1 / oddHome) + (1 / oddDraw) - 0.02);
+    const odd12 = 1 / ((1 / oddHome) + (1 / oddAway) - 0.02);
+    const oddX2 = 1 / ((1 / oddDraw) + (1 / oddAway) - 0.02);
+
+    const hAttack = (5 - teamHome.tier) * 0.55;
+    const aAttack = (5 - teamAway.tier) * 0.45;
+    const expectedGoals = hAttack + aAttack;
+
+    const ouMarkets = [0.5, 1.5, 2.5, 3.5, 4.5].map(line => {
+        const diff = expectedGoals - line;
+        let probOver = 0.5 + (diff * 0.18);
+        if (probOver > 0.95) probOver = 0.95;
+        if (probOver < 0.05) probOver = 0.05;
+        return {
+            line: line,
+            over: ((1 / probOver) * margin).toFixed(2),
+            under: ((1 / (1 - probOver)) * margin).toFixed(2)
+        };
+    });
+
+    let baseCards = 4.5;
+    if (Math.abs(tierDiff) < 1) baseCards += 1.0;
+    const oddOverCards = 1.80 + (Math.random() * 0.1);
+    const oddUnderCards = 1.90 - (Math.random() * 0.1);
+
+    const scorers = [];
+    [teamHomeStr, teamAwayStr].forEach(tName => {
+        const teamPlayers = players[tName] || [];
+        let teamExpGoals = tName === teamHomeStr ? hAttack : aAttack;
+        if (teamExpGoals < 0.5) teamExpGoals = 0.5;
+
+        teamPlayers.forEach((p, idx) => {
+            let share = 0.05;
+            if (idx < 2) share = 0.35;
+            else if (idx < 5) share = 0.15;
+            else if (idx < 8) share = 0.05;
+            else share = 0.02;
+
+            let goalProb = teamExpGoals * share;
+            let odd = (1 / goalProb) * 1.2;
+            if (odd < 1.5) odd = 1.5;
+            if (odd > 101) odd = 101.0;
+
+            scorers.push({ name: p, team: tName, odd: odd.toFixed(2) });
+        });
+    });
+    scorers.sort((a, b) => parseFloat(a.odd) - parseFloat(b.odd));
+
+    return {
+        id: `${jornada}-${id}`,
+        jornada: jornada,
+        homeTeam: teamHomeStr,
+        awayTeam: teamAwayStr,
+        date: date.toISOString(),
+        odds: {
+            home: parseFloat(oddHome.toFixed(2)),
+            draw: parseFloat(oddDraw.toFixed(2)),
+            away: parseFloat(oddAway.toFixed(2))
+        },
+        markets: {
+            doubleChance: {
+                "1X": parseFloat(odd1X.toFixed(2)),
+                "12": parseFloat(odd12.toFixed(2)),
+                "X2": parseFloat(oddX2.toFixed(2))
+            },
+            goals: ouMarkets,
+            cards: { line: baseCards, over: oddOverCards.toFixed(2), under: oddUnderCards.toFixed(2) },
+            scorers: scorers
+        }
+    };
+}
+
+function generateSeason() {
+    let allMatches = [];
+    jornada23Fixtures.forEach((fix, idx) => {
+        const date = new Date(J23_START.getTime() + fix.timeOffset);
+        allMatches.push(generateMatch(23, idx + 1, fix.home, fix.away, date));
+    });
+    let currentDate = new Date(J23_START);
+    for (let j = 24; j <= 38; j++) {
+        currentDate.setDate(currentDate.getDate() + 7);
+        const shuffled = [...teams].sort(() => 0.5 - Math.random());
+        for (let i = 0; i < 10; i++) {
+            const home = shuffled[2 * i].name;
+            const away = shuffled[2 * i + 1].name;
+            const slotOffset = (Math.floor(Math.random() * 48)) * 3600 * 1000;
+            const matchDate = new Date(currentDate.getTime() + slotOffset);
+            allMatches.push(generateMatch(j, i + 1, home, away, matchDate));
+        }
+    }
+    return allMatches;
+}
+
+const matches = generateSeason();
+
+
+// ===================== HEADER.JS =====================
+function renderHeader(balance) {
+    const header = document.getElementById('header');
+    header.innerHTML = `
+        <div class="logo">Frontón 365</div>
+        <div class="user-info">
+            <span class="user-balance" id="balance-display">${formatCurrency(balance)}</span>
+            <span class="user-icon">👤</span>
+        </div>
+    `;
+}
+
+function updateBalanceDisplay(balance) {
+    const balanceEl = document.getElementById('balance-display');
+    if (balanceEl) balanceEl.textContent = formatCurrency(balance);
+}
+
+function formatCurrency(amount) {
+    return new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' }).format(amount);
+}
+
+
+// ===================== MATCHLIST.JS =====================
+function renderMatchList(allMatches, jornada, onOddClick, selectedBets, onJornadaChange, onMatchClick) {
+    const container = document.getElementById('match-list');
+    container.innerHTML = '';
+
+    const currentMatches = allMatches.filter(m => m.jornada === jornada);
+
+    const navHeader = document.createElement('div');
+    navHeader.className = 'jornada-nav';
+    navHeader.innerHTML = `
+        <button id="prev-jornada" ${jornada <= 23 ? 'disabled' : ''}>&lt; Anterior</button>
+        <h2>Jornada ${jornada}</h2>
+        <button id="next-jornada" ${jornada >= 38 ? 'disabled' : ''}>Siguiente &gt;</button>
+    `;
+    container.appendChild(navHeader);
+
+    navHeader.querySelector('#prev-jornada').addEventListener('click', () => onJornadaChange(-1));
+    navHeader.querySelector('#next-jornada').addEventListener('click', () => onJornadaChange(1));
+
+    if (currentMatches.length === 0) {
+        container.innerHTML += '<div style="padding:20px; text-align:center;">No hay partidos definidos.</div>';
+        return;
+    }
+
+    currentMatches.forEach(match => {
+        const matchEl = document.createElement('div');
+        matchEl.className = 'match-card';
+
+        const activeBet = selectedBets.find(b => b.matchId === match.id);
+        const activeSel = activeBet ? activeBet.selectionName : null;
+
+        matchEl.innerHTML = `
+            <div class="match-info clickable-info" data-id="${match.id}">
+                <div class="teams">${match.homeTeam} vs ${match.awayTeam}</div>
+                <div class="match-time">${new Date(match.date).toLocaleString('es-ES', { weekday: 'short', hour: '2-digit', minute: '2-digit' })}</div>
+                <div class="more-markets">Más mercados &gt;</div>
+            </div>
+            <div class="odds-container">
+                <button class="odd-btn ${activeSel === '1' ? 'selected' : ''}" data-sel="1" data-odd="${match.odds.home}">1<br>${match.odds.home.toFixed(2)}</button>
+                <button class="odd-btn ${activeSel === 'X' ? 'selected' : ''}" data-sel="X" data-odd="${match.odds.draw}">X<br>${match.odds.draw.toFixed(2)}</button>
+                <button class="odd-btn ${activeSel === '2' ? 'selected' : ''}" data-sel="2" data-odd="${match.odds.away}">2<br>${match.odds.away.toFixed(2)}</button>
+            </div>
+        `;
+
+        matchEl.querySelector('.clickable-info').addEventListener('click', () => onMatchClick(match.id));
+
+        matchEl.querySelectorAll('.odd-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                onOddClick(match.id, btn.dataset.sel, parseFloat(btn.dataset.odd), 'winner');
+            });
+        });
+
+        container.appendChild(matchEl);
+    });
+}
+
+
+// ===================== MATCHDETAIL.JS =====================
+function renderMatchDetail(match, onOddClick, selectedBets) {
+    const container = document.getElementById('match-list');
+    container.innerHTML = '';
+
+    const header = document.createElement('div');
+    header.className = 'match-detail-header';
+    header.innerHTML = `
+        <button class="back-btn" onclick="window.history.back()">← Volver</button>
+        <div class="detail-teams">
+            <h1>${match.homeTeam} vs ${match.awayTeam}</h1>
+            <p>${new Date(match.date).toLocaleString('es-ES', { dateStyle: 'full', timeStyle: 'short' })}</p>
+        </div>
+    `;
+    container.appendChild(header);
+
+    const isSelected = (selName) => selectedBets.some(b => b.matchId === match.id && b.selectionName === selName);
+
+    const marketsDiv = document.createElement('div');
+    marketsDiv.className = 'markets-container';
+
+    // 1X2
+    const renderMarket1X2 = () => {
+        const sel1 = '1', selX = 'X', sel2 = '2';
+        return `
+            <div class="market-group">
+                <h3>Ganador del Partido (1X2)</h3>
+                <div class="odds-row">
+                    <button class="odd-btn ${isSelected(sel1) ? 'selected' : ''}" onclick="triggerOdd('${match.id}', '${sel1}', ${match.odds.home})">
+                        ${match.homeTeam}<br><span class="odd-val">${match.odds.home.toFixed(2)}</span>
+                    </button>
+                    <button class="odd-btn ${isSelected(selX) ? 'selected' : ''}" onclick="triggerOdd('${match.id}', '${selX}', ${match.odds.draw})">
+                        Empate<br><span class="odd-val">${match.odds.draw.toFixed(2)}</span>
+                    </button>
+                    <button class="odd-btn ${isSelected(sel2) ? 'selected' : ''}" onclick="triggerOdd('${match.id}', '${sel2}', ${match.odds.away})">
+                        ${match.awayTeam}<br><span class="odd-val">${match.odds.away.toFixed(2)}</span>
+                    </button>
+                </div>
+            </div>
+        `;
+    };
+
+    // Goals
+    const renderGoals = () => {
+        let html = `
+            <div class="market-group">
+                <h3>Goles Más/Menos (Total)</h3>
+                <div class="goals-grid-header"><span>Línea</span><span>Más de</span><span>Menos de</span></div>
+        `;
+        match.markets.goals.forEach(m => {
+            const selOver = `Más de ${m.line}`;
+            const selUnder = `Menos de ${m.line}`;
+            html += `
+                <div class="goals-row">
+                    <span class="line-val">${m.line}</span>
+                    <button class="odd-btn ${isSelected(selOver) ? 'selected' : ''}" onclick="triggerOdd('${match.id}', '${selOver}', ${m.over}, 'goals')">${m.over}</button>
+                    <button class="odd-btn ${isSelected(selUnder) ? 'selected' : ''}" onclick="triggerOdd('${match.id}', '${selUnder}', ${m.under}, 'goals')">${m.under}</button>
+                </div>
+            `;
+        });
+        html += `</div>`;
+        return html;
+    };
+
+    // Double Chance
+    const renderDoubleChance = () => {
+        const m = match.markets.doubleChance;
+        const sel1X = '1X', sel12 = '12', selX2 = 'X2';
+        return `
+            <div class="market-group">
+                <h3>Doble Oportunidad</h3>
+                <div class="odds-row">
+                    <button class="odd-btn ${isSelected(sel1X) ? 'selected' : ''}" onclick="triggerOdd('${match.id}', '${sel1X}', ${m["1X"]}, 'doubleChance')">1X<br>${m["1X"].toFixed(2)}</button>
+                    <button class="odd-btn ${isSelected(sel12) ? 'selected' : ''}" onclick="triggerOdd('${match.id}', '${sel12}', ${m["12"]}, 'doubleChance')">12<br>${m["12"].toFixed(2)}</button>
+                    <button class="odd-btn ${isSelected(selX2) ? 'selected' : ''}" onclick="triggerOdd('${match.id}', '${selX2}', ${m["X2"]}, 'doubleChance')">X2<br>${m["X2"].toFixed(2)}</button>
+                </div>
+            </div>
+        `;
+    };
+
+    // Scorers
+    const renderScorers = () => {
+        let html = `
+            <div class="market-group">
+                <h3>Goleador en cualquier momento</h3>
+                <div class="scorers-list">
+        `;
+        match.markets.scorers.forEach(p => {
+            const sel = `${p.name} (Goleador)`;
+            html += `
+                <div class="scorer-row">
+                    <span>${p.name} <small>(${p.team})</small></span>
+                    <button class="odd-btn small ${isSelected(sel) ? 'selected' : ''}" onclick="triggerOdd('${match.id}', '${sel}', ${p.odd}, 'scorer')">${p.odd}</button>
+                </div>
+            `;
+        });
+        html += `</div></div>`;
+        return html;
+    };
+
+    // Cards
+    const renderCards = () => {
+        const m = match.markets.cards;
+        const selOver = `Más de ${m.line} Tarjetas`;
+        const selUnder = `Menos de ${m.line} Tarjetas`;
+        return `
+            <div class="market-group">
+                <h3>Tarjetas Amarillas (Total)</h3>
+                <div class="goals-grid-header"><span>Línea</span><span>Más de</span><span>Menos de</span></div>
+                <div class="goals-row">
+                    <span class="line-val">${m.line}</span>
+                    <button class="odd-btn ${isSelected(selOver) ? 'selected' : ''}" onclick="triggerOdd('${match.id}', '${selOver}', ${m.over}, 'cards')">${m.over}</button>
+                    <button class="odd-btn ${isSelected(selUnder) ? 'selected' : ''}" onclick="triggerOdd('${match.id}', '${selUnder}', ${m.under}, 'cards')">${m.under}</button>
+                </div>
+            </div>
+        `;
+    };
+
+    marketsDiv.innerHTML = renderMarket1X2() + renderDoubleChance() + renderGoals() + renderCards() + renderScorers();
+    container.appendChild(marketsDiv);
+
+    window.triggerOdd = (mid, sel, odd, type = 'winner') => {
+        onOddClick(mid, sel, odd, type);
+    };
+}
+
+
+// ===================== BETSLIP.JS =====================
+function renderBetSlip(bets, betType, onRemoveBet, onPlaceBet, onTypeChange) {
+    const container = document.getElementById('bet-slip');
+    container.innerHTML = '';
+
+    const header = document.createElement('div');
+    header.className = 'bet-slip-header';
+    header.textContent = 'Boleto de Apuestas';
+    container.appendChild(header);
+
+    const tabs = document.createElement('div');
+    tabs.className = 'bet-tabs';
+    tabs.innerHTML = `
+        <button class="tab-btn ${betType === 'simple' ? 'active' : ''}" id="tab-simple">Sencilla</button>
+        <button class="tab-btn ${betType === 'combined' ? 'active' : ''}" id="tab-combined">Combinada</button>
+    `;
+    container.appendChild(tabs);
+
+    container.querySelector('#tab-simple').addEventListener('click', () => onTypeChange('simple'));
+    container.querySelector('#tab-combined').addEventListener('click', () => onTypeChange('combined'));
+
+    if (bets.length === 0) {
+        container.innerHTML += '<div style="padding:10px;text-align:center;color:#aaa;">Selecciona una cuota.</div>';
+        return;
+    }
+
+    const contentDiv = document.createElement('div');
+    contentDiv.className = 'bets-content';
+
+    bets.forEach(bet => {
+        const betEl = document.createElement('div');
+        betEl.className = 'bet-item';
+
+        let inputHtml = '';
+        let returnHtml = '';
+
+        if (betType === 'simple') {
+            inputHtml = `<input type="number" class="bet-stake-input" data-id="${bet.matchId}" placeholder="Cantidad" value="${bet.stake > 0 ? bet.stake : ''}" min="1">`;
+            returnHtml = `<div class="potential-return">Ganancia: ${bet.stake > 0 ? (bet.stake * bet.odd).toFixed(2) : '0.00'}€</div>`;
+        }
+
+        betEl.innerHTML = `
+            <button class="remove-bet" data-id="${bet.matchId}">×</button>
+            <div style="font-weight:bold; font-size: 0.9rem;">${bet.matchStr}</div>
+            <div style="font-size:0.85rem; color:#666;">${bet.selectionName}</div>
+            <div style="color:var(--header-bg); font-weight:bold;">@${parseFloat(bet.odd).toFixed(2)}</div>
+            ${inputHtml}
+            ${returnHtml}
+        `;
+
+        if (inputHtml) {
+            betEl.querySelector('input').addEventListener('input', (e) => {
+                bet.stake = parseFloat(e.target.value) || 0;
+                renderBetSlip(bets, betType, onRemoveBet, onPlaceBet, onTypeChange);
+            });
+        }
+
+        betEl.querySelector('.remove-bet').addEventListener('click', () => onRemoveBet(bet.matchId));
+        contentDiv.appendChild(betEl);
+    });
+
+    container.appendChild(contentDiv);
+
+    // Summary
+    const summary = document.createElement('div');
+    summary.className = 'bet-summary';
+
+    if (betType === 'simple') {
+        const totalStake = bets.reduce((sum, b) => sum + (b.stake || 0), 0);
+        const totalReturn = bets.reduce((sum, b) => sum + ((b.stake || 0) * b.odd), 0);
+        summary.innerHTML = `
+            <div class="total-row"><span>Apuesta Total:</span> <span>${totalStake.toFixed(2)}€</span></div>
+            <div class="total-return">Ganancia Total: <span>${totalReturn.toFixed(2)}€</span></div>
+        `;
+    } else {
+        const combinedOdd = bets.reduce((acc, b) => acc * b.odd, 1);
+        const combinedStake = bets[0].stake || 0;
+        summary.innerHTML = `
+            <div class="combined-info"><span>Cuota Total:</span> <span style="color:var(--accent-color); font-weight:bold;">${combinedOdd.toFixed(2)}</span></div>
+            <input type="number" id="combined-stake" placeholder="Cantidad apuesta combinada" value="${combinedStake > 0 ? combinedStake : ''}">
+            <div class="total-return">Ganancia Potencial: <span>${(combinedStake * combinedOdd).toFixed(2)}€</span></div>
+        `;
+    }
+
+    summary.innerHTML += `<button id="place-bet-btn" class="place-bet-btn">Apostar</button>`;
+    container.appendChild(summary);
+
+    // Combined stake input handler
+    const combinedInput = container.querySelector('#combined-stake');
+    if (combinedInput) {
+        combinedInput.addEventListener('input', (e) => {
+            const val = parseFloat(e.target.value) || 0;
+            const currentCombinedOdd = bets.reduce((acc, b) => acc * b.odd, 1);
+            bets.forEach(b => b.stake = val);
+            const returnSpan = container.querySelector('.total-return span');
+            if (returnSpan) returnSpan.textContent = (val * currentCombinedOdd).toFixed(2) + '€';
+        });
+    }
+
+    summary.querySelector('#place-bet-btn').addEventListener('click', () => {
+        if (betType === 'simple') {
+            onPlaceBet(bets.reduce((sum, b) => sum + (b.stake || 0), 0));
+        } else {
+            onPlaceBet(bets[0].stake || 0);
+        }
+    });
+}
+
+
+// ===================== MYBETS.JS =====================
+function renderMyBets(betHistory) {
+    const container = document.getElementById('match-list');
+    container.innerHTML = '';
+
+    const header = document.createElement('div');
+    header.className = 'match-detail-header';
+    header.innerHTML = `
+        <div class="detail-teams">
+            <h1>Mis Apuestas</h1>
+            <p>Historial de actividad</p>
+        </div>
+    `;
+    container.appendChild(header);
+
+    if (!betHistory || betHistory.length === 0) {
+        container.innerHTML += '<div style="padding:20px; text-align:center; color:#888;">No tienes apuestas registradas.</div>';
+        return;
+    }
+
+    const list = document.createElement('div');
+    list.className = 'my-bets-list';
+
+    [...betHistory].reverse().forEach(bet => {
+        const betRow = document.createElement('div');
+        betRow.className = 'my-bet-card';
+
+        const dateStr = new Date(bet.timestamp).toLocaleString();
+
+        let selectionsHtml = '';
+        if (bet.type === 'combined') {
+            selectionsHtml = `<div class="bet-type-label">Combinada (${bet.selections.length} selecciones)</div>`;
+        } else {
+            selectionsHtml = `<div class="bet-type-label">Sencilla</div>`;
+        }
+
+        bet.selections.forEach(sel => {
+            selectionsHtml += `
+                <div class="bet-sel-row">
+                    <span>${sel.matchStr}</span>
+                    <span style="font-weight:bold;">${sel.selectionName} @${parseFloat(sel.odd).toFixed(2)}</span>
+                </div>
+            `;
+        });
+
+        betRow.innerHTML = `
+            <div class="bet-header">
+                <span class="bet-date">${dateStr}</span>
+                <span class="bet-status pending">Pendiente</span>
+            </div>
+            ${selectionsHtml}
+            <div class="bet-footer">
+                <div>Apuesta: <strong>${bet.stake.toFixed(2)}€</strong></div>
+                <div>Potencial: <strong>${(bet.potentialReturn).toFixed(2)}€</strong></div>
+            </div>
+        `;
+
+        list.appendChild(betRow);
+    });
+
+    container.appendChild(list);
+}
+
+
+// ===================== LOGIN.JS =====================
+function renderLogin(onUserSelect, users, onSetPassword) {
+    const overlay = document.createElement('div');
+    overlay.id = 'login-overlay';
+    overlay.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.9);display:flex;justify-content:center;align-items:center;z-index:1000;';
+
+    const modal = document.createElement('div');
+    modal.style.cssText = 'background:#222;padding:40px;border-radius:8px;text-align:center;color:white;min-width:300px;';
+
+    modal.innerHTML = `
+        <h1 style="margin-bottom:30px; color:#126e51; font-size:2rem;">Frontón 365</h1>
+        <h3 style="margin-bottom:20px;">¿Quién eres?</h3>
+        <div id="user-btns" style="display:flex; gap:20px; flex-direction:column; margin-bottom:20px;">
+            <button class="user-btn" data-user="Iván">Iván</button>
+            <button class="user-btn" data-user="Barre">Barre</button>
+            <button class="user-btn" data-user="Bart">Bart</button>
+        </div>
+        <div style="border-top:1px solid #444; padding-top:20px;">
+            <button class="user-btn admin-btn" id="admin-toggle-btn">Administrador</button>
+        </div>
+        <div id="password-container" style="margin-top:20px; display:none;"></div>
+    `;
+
+    overlay.appendChild(modal);
+    document.body.appendChild(overlay);
+
+    const passwordContainer = modal.querySelector('#password-container');
+
+    const showPasswordUI = (username, isAdmin = false) => {
+        const user = users && users[username];
+        passwordContainer.style.display = 'block';
+        modal.querySelector('#user-btns').style.display = 'none';
+        modal.querySelector('#admin-toggle-btn').style.display = 'none';
+
+        let titleHtml = isAdmin
+            ? `<h3>Administrador</h3>`
+            : `<h3>Hola <span style="color:var(--accent-color)">${username}</span></h3>`;
+
+        let placeholderText = 'Contraseña';
+        let btnText = 'Entrar';
+        let btnColor = isAdmin ? '#d32f2f' : '#126e51';
+        let isSettingPassword = false;
+
+        if (!isAdmin && (!user || !user.password)) {
+            titleHtml += '<br><small style="font-size:0.8rem; color:#aaa;">Crea tu contraseña de acceso</small>';
+            placeholderText = 'Nueva Contraseña';
+            btnText = 'Crear y Entrar';
+            isSettingPassword = true;
+        }
+
+        passwordContainer.innerHTML = `
+            ${titleHtml}
+            <input type="password" id="pwd-input" placeholder="${placeholderText}" style="padding:10px; width:100%; box-sizing:border-box; margin:15px 0; border-radius:4px; border:1px solid #555; background:#333; color:white; font-size:1rem;">
+            <button id="pwd-submit" style="width:100%; padding:10px; background:${btnColor}; color:white; border:none; border-radius:4px; cursor:pointer; font-weight:bold; font-size:1rem;">${btnText}</button>
+            <br><br>
+            <button id="pwd-back" style="background:none; border:none; color:#aaa; cursor:pointer; font-size:0.9rem;">← Volver</button>
+        `;
+
+        const input = passwordContainer.querySelector('#pwd-input');
+        const submitBtn = passwordContainer.querySelector('#pwd-submit');
+        const backBtn = passwordContainer.querySelector('#pwd-back');
+        input.focus();
+
+        const submit = () => {
+            const pass = input.value;
+            if (!pass.length) return alert("Escribe algo...");
+
+            if (isAdmin) {
+                if (pass === 'lookiero2025') {
+                    onUserSelect('Admin');
+                    document.body.removeChild(overlay);
+                } else {
+                    alert('Contraseña incorrecta');
+                }
+            } else if (isSettingPassword) {
+                onSetPassword(username, pass);
+                onUserSelect(username);
+                document.body.removeChild(overlay);
+            } else {
+                if (pass === user.password) {
+                    onUserSelect(username);
+                    document.body.removeChild(overlay);
+                } else {
+                    alert("Contraseña incorrecta");
+                    input.value = '';
+                }
+            }
+        };
+
+        submitBtn.addEventListener('click', submit);
+        input.addEventListener('keypress', (e) => { if (e.key === 'Enter') submit(); });
+        backBtn.addEventListener('click', () => {
+            passwordContainer.style.display = 'none';
+            modal.querySelector('#user-btns').style.display = 'flex';
+            modal.querySelector('#admin-toggle-btn').style.display = 'block';
+        });
+    };
+
+    modal.querySelectorAll('.user-btn:not(.admin-btn)').forEach(btn => {
+        btn.addEventListener('click', () => showPasswordUI(btn.dataset.user));
+    });
+
+    modal.querySelector('#admin-toggle-btn').addEventListener('click', () => showPasswordUI('Admin', true));
+}
+
+
+// ===================== ADMINDASHBOARD.JS =====================
+function renderAdminDashboard(users, onUpdateUser, onDeleteBet, onAddBet, onUpdatePassword) {
+    const container = document.getElementById('match-list');
+    container.innerHTML = '';
+
+    const dashboardTitle = document.createElement('h1');
+    dashboardTitle.textContent = 'Panel de Administrador';
+    dashboardTitle.style.cssText = 'color:var(--accent-color);border-bottom:1px solid #555;padding-bottom:15px;';
+    container.appendChild(dashboardTitle);
+
+    const tabsContainer = document.createElement('div');
+    tabsContainer.className = 'bet-tabs';
+    tabsContainer.style.marginTop = '20px';
+    tabsContainer.innerHTML = `
+        <button class="tab-btn active" id="tab-admin-gestion">Gestión (Saldos/Apuestas)</button>
+        <button class="tab-btn" id="tab-admin-security">Contraseñas</button>
+    `;
+    container.appendChild(tabsContainer);
+
+    const contentGestion = document.createElement('div');
+    contentGestion.id = 'content-gestion';
+    const contentSecurity = document.createElement('div');
+    contentSecurity.id = 'content-security';
+    contentSecurity.style.display = 'none';
+
+    container.appendChild(contentGestion);
+    container.appendChild(contentSecurity);
+
+    tabsContainer.querySelector('#tab-admin-gestion').addEventListener('click', (e) => {
+        tabsContainer.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        e.target.classList.add('active');
+        contentGestion.style.display = 'block';
+        contentSecurity.style.display = 'none';
+    });
+    tabsContainer.querySelector('#tab-admin-security').addEventListener('click', (e) => {
+        tabsContainer.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        e.target.classList.add('active');
+        contentGestion.style.display = 'none';
+        contentSecurity.style.display = 'block';
+    });
+
+    const userKeys = Object.keys(users).filter(k => k !== 'Admin');
+
+    // --- BALANCES ---
+    const balanceSection = document.createElement('div');
+    balanceSection.innerHTML = `<h3 style="margin-bottom:10px;">Gestión de Saldos</h3>`;
+
+    const table = document.createElement('table');
+    table.style.cssText = 'width:100%;text-align:left;border-collapse:collapse;margin-top:10px;';
+    table.innerHTML = `<thead style="color:#aaa;border-bottom:1px solid #444;"><tr><th style="padding:10px;">Usuario</th><th style="padding:10px;">Saldo (€)</th><th style="padding:10px;">Acción</th></tr></thead><tbody></tbody>`;
+    const tbody = table.querySelector('tbody');
+
+    userKeys.forEach(u => {
+        if (!users[u]) return;
+        const tr = document.createElement('tr');
+        tr.style.borderBottom = '1px solid #333';
+        tr.innerHTML = `
+            <td style="padding:10px;font-weight:bold;">${u}</td>
+            <td style="padding:10px;"><input type="number" id="balance-${u}" value="${(users[u].balance || 0).toFixed(2)}" style="background:#222;border:1px solid #555;color:white;padding:5px;width:100px;border-radius:3px;"></td>
+            <td style="padding:10px;"><button class="action-btn save-balance-btn" data-user="${u}" style="background:var(--header-bg);color:white;border:none;padding:5px 10px;cursor:pointer;border-radius:3px;">Guardar</button></td>
+        `;
+        tbody.appendChild(tr);
+    });
+
+    balanceSection.appendChild(table);
+    contentGestion.appendChild(balanceSection);
+
+    // --- BET MANAGEMENT ---
+    const betSection = document.createElement('div');
+    betSection.style.marginTop = '30px';
+    betSection.innerHTML = `<h3 style="margin-bottom:10px;">Gestión de Apuestas</h3>`;
+
+    const selectorDiv = document.createElement('div');
+    selectorDiv.style.marginBottom = '15px';
+    selectorDiv.innerHTML = `<label>Seleccionar Usuario: </label><select id="bet-user-select" style="padding:5px;background:#222;color:white;border:1px solid #555;border-radius:3px;"></select>`;
+    userKeys.forEach(u => {
+        const opt = document.createElement('option');
+        opt.value = u;
+        opt.textContent = u;
+        selectorDiv.querySelector('select').appendChild(opt);
+    });
+    betSection.appendChild(selectorDiv);
+
+    const betsListContainer = document.createElement('div');
+    betsListContainer.id = 'admin-bets-list';
+    betsListContainer.style.cssText = 'background:#222;padding:10px;border-radius:4px;min-height:100px;';
+    betSection.appendChild(betsListContainer);
+
+    const select = selectorDiv.querySelector('select');
+
+    const renderBets = (username) => {
+        betsListContainer.innerHTML = '';
+        if (!users[username]) return;
+        const history = users[username].betHistory || [];
+
+        if (history.length === 0) {
+            betsListContainer.innerHTML = '<div style="color:#666;">Sin apuestas registradas.</div>';
+        } else {
+            [...history].reverse().forEach((bet, idx) => {
+                const originalIndex = history.length - 1 - idx;
+                const div = document.createElement('div');
+                div.className = 'my-bet-card';
+                div.style.color = '#fff';
+
+                let selectionsHtml = `<div class="bet-type-label">${bet.type === 'combined' ? `Combinada (${bet.selections.length} selecciones)` : 'Sencilla'}</div>`;
+                bet.selections.forEach(sel => {
+                    selectionsHtml += `<div class="bet-sel-row"><span>${sel.matchStr || 'Manual'}</span><span style="font-weight:bold;">${sel.selectionName} @${parseFloat(sel.odd).toFixed(2)}</span></div>`;
+                });
+
+                div.innerHTML = `
+                    <div class="bet-header">
+                        <span class="bet-date">${new Date(bet.timestamp).toLocaleString()}</span>
+                        <span class="bet-status pending">ACTIVA</span>
+                    </div>
+                    ${selectionsHtml}
+                    <div class="bet-footer">
+                        <div>Apuesta: <strong>${bet.stake.toFixed(2)}€</strong></div>
+                        <div>Potencial: <strong>${(bet.potentialReturn || 0).toFixed(2)}€</strong></div>
+                    </div>
+                    <div style="margin-top:15px;border-top:1px dashed #555;padding-top:10px;display:flex;justify-content:flex-end;">
+                        <button class="delete-btn" data-user="${username}" data-idx="${originalIndex}" style="background:#d32f2f;color:white;border:none;padding:5px 15px;cursor:pointer;border-radius:3px;font-weight:bold;font-size:0.8rem;">BOICOTEAR (ELIMINAR)</button>
+                    </div>
+                `;
+                betsListContainer.appendChild(div);
+            });
+        }
+    };
+
+    if (select.value) renderBets(select.value);
+    select.addEventListener('change', () => renderBets(select.value));
+    contentGestion.appendChild(betSection);
+
+    // --- PASSWORDS ---
+    contentSecurity.innerHTML = `<h3 style="margin-bottom:10px;">Gestión de Contraseñas</h3>`;
+    const pwdTable = document.createElement('table');
+    pwdTable.style.cssText = 'width:100%;text-align:left;border-collapse:collapse;background:#2a2a2a;margin-top:10px;';
+    pwdTable.innerHTML = `<thead style="color:#aaa;border-bottom:1px solid #444;"><tr><th style="padding:10px;">Usuario</th><th style="padding:10px;">Contraseña Actual</th><th style="padding:10px;">Acción</th></tr></thead><tbody id="pwd-tbody"></tbody>`;
+    const pwdTbody = pwdTable.querySelector('tbody');
+
+    userKeys.forEach(u => {
+        if (!users[u]) return;
+        const tr = document.createElement('tr');
+        tr.style.borderBottom = '1px solid #333';
+        tr.innerHTML = `
+            <td style="padding:10px;font-weight:bold;">${u}</td>
+            <td style="padding:10px;"><input type="text" id="pwd-${u}" value="${users[u].password || ''}" placeholder="Sin contraseña" style="background:#222;border:1px solid #555;color:white;padding:5px;width:150px;border-radius:3px;"></td>
+            <td style="padding:10px;"><button class="save-pwd-btn" data-user="${u}" style="background:var(--accent-color);color:#000;border:none;padding:5px 10px;cursor:pointer;font-weight:bold;border-radius:2px;">Actualizar</button></td>
+        `;
+        pwdTbody.appendChild(tr);
+        tr.querySelector('.save-pwd-btn').addEventListener('click', (e) => {
+            onUpdatePassword(e.target.dataset.user, document.getElementById(`pwd-${e.target.dataset.user}`).value);
+        });
+    });
+
+    contentSecurity.appendChild(pwdTable);
+}
+
+
+// ===================== APP.JS (MAIN) =====================
+const state = {
+    currentUser: null,
+    users: {
+        "Iván": { balance: 1000.00, betHistory: [], password: null },
+        "Barre": { balance: 1000.00, betHistory: [], password: null },
+        "Bart": { balance: 1000.00, betHistory: [], password: null }
+    },
+    bets: [],
+    betType: 'simple',
+    view: 'home',
+    currentJornada: 23,
+    currentMatchId: null
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+    loadData();
+    if (!state.currentUser) {
+        renderLogin(handleUserLogin, state.users, handleSetPassword);
+    } else {
+        init();
+    }
+});
+
+function loadData() {
+    try {
+        const stored = localStorage.getItem('fronton365_users');
+        if (stored) {
+            const parsed = JSON.parse(stored);
+            if (parsed && parsed["Iván"]) {
+                state.users = parsed;
+            }
+        }
+    } catch (e) {
+        console.error('Error loading data', e);
+    }
+}
+
+function saveData() {
+    localStorage.setItem('fronton365_users', JSON.stringify(state.users));
+}
+
+function handleUserLogin(username) {
+    state.currentUser = username;
+    init();
+}
+
+function handleSetPassword(username, password) {
+    if (state.users[username]) {
+        state.users[username].password = password;
+        saveData();
+    }
+}
+
+function init() {
+    let balance = 0;
+    if (state.currentUser !== 'Admin') {
+        balance = state.users[state.currentUser].balance;
+    }
+
+    renderHeader(balance);
+
+    const userDisplay = document.querySelector('.user-info');
+    if (userDisplay) {
+        let nameSpan = document.getElementById('user-name-display');
+        if (!nameSpan) {
+            nameSpan = document.createElement('span');
+            nameSpan.id = 'user-name-display';
+            nameSpan.style.cssText = 'margin-right:10px;font-weight:bold;color:#fff;';
+            userDisplay.prepend(nameSpan);
+        }
+        nameSpan.textContent = state.currentUser;
+
+        if (state.currentUser === 'Admin') {
+            const balanceEl = userDisplay.querySelector('.user-balance');
+            if (balanceEl) balanceEl.style.display = 'none';
+        }
+    }
+
+    const sidebar = document.getElementById('sidebar-nav');
+    const betSlip = document.getElementById('bet-slip');
+    if (state.currentUser === 'Admin') {
+        if (sidebar) sidebar.style.display = 'none';
+        if (betSlip) betSlip.style.display = 'none';
+        const main = document.querySelector('.main-container');
+        if (main) main.style.gridTemplateColumns = '1fr';
+        window.location.hash = '#admin';
+    }
+
+    handleRouting();
+    window.addEventListener('hashchange', handleRouting);
+}
+
+function handleRouting() {
+    if (!state.currentUser) return;
+    const hash = window.location.hash;
+
+    if (state.currentUser === 'Admin') {
+        renderAdminDashboard(state.users, null, null, handleAdminAddBet, handleAdminUpdatePassword);
+        return;
+    }
+
+    if (hash === '#my-bets') {
+        state.view = 'my-bets';
+        state.currentMatchId = null;
+        renderMyBets(state.users[state.currentUser].betHistory);
+    } else if (hash.startsWith('#match/')) {
+        const matchId = hash.split('/')[1];
+        state.view = 'match';
+        state.currentMatchId = matchId;
+        const match = matches.find(m => m.id === matchId);
+        if (match) {
+            renderMatchDetail(match, handleOddSelection, state.bets);
+        } else {
+            window.location.hash = '';
+        }
+    } else {
+        state.view = 'home';
+        state.currentMatchId = null;
+        renderMatchList(matches, state.currentJornada, handleOddSelection, state.bets, handleJornadaChange, handleMatchClick);
+    }
+
+    renderBetSlip(state.bets, state.betType, handleRemoveBet, handlePlaceBet, handleBetTypeChange);
+}
+
+// Global event delegation for admin actions
+document.body.addEventListener('click', (e) => {
+    const deleteBtn = e.target.closest('.delete-btn');
+    if (deleteBtn) {
+        const username = deleteBtn.dataset.user;
+        const index = parseInt(deleteBtn.dataset.idx, 10);
+        if (state.users[username]) {
+            state.users[username].betHistory.splice(index, 1);
+            saveData();
+            deleteBtn.closest('.my-bet-card').remove();
+        }
+    }
+
+    const saveBalanceBtn = e.target.closest('.save-balance-btn');
+    if (saveBalanceBtn) {
+        const username = saveBalanceBtn.dataset.user;
+        const input = document.getElementById(`balance-${username}`);
+        if (input && state.users[username]) {
+            const val = parseFloat(input.value);
+            if (!isNaN(val)) {
+                state.users[username].balance = val;
+                saveData();
+                alert('¡Saldo guardado!');
+            }
+        }
+    }
+});
+
+function handleAdminAddBet(username, desc, stake, odd) {
+    if (state.users[username]) {
+        state.users[username].betHistory.push({
+            type: 'simple',
+            timestamp: new Date().toISOString(),
+            stake: stake,
+            potentialReturn: stake * odd,
+            selections: [{ matchStr: 'Manual Bet (Admin)', selectionName: desc, odd: odd }]
+        });
+        saveData();
+    }
+}
+
+function handleAdminUpdatePassword(username, newPassword) {
+    if (state.users[username]) {
+        state.users[username].password = newPassword;
+        saveData();
+        alert(`Contraseña de ${username} actualizada correctamente.`);
+    }
+}
+
+function handleJornadaChange(direction) {
+    const newJornada = state.currentJornada + direction;
+    if (newJornada >= 23 && newJornada <= 38) {
+        state.currentJornada = newJornada;
+        renderMatchList(matches, state.currentJornada, handleOddSelection, state.bets, handleJornadaChange, handleMatchClick);
+    }
+}
+
+function handleMatchClick(matchId) {
+    window.location.hash = `#match/${matchId}`;
+}
+
+function handleBetTypeChange(type) {
+    state.betType = type;
+    renderBetSlip(state.bets, state.betType, handleRemoveBet, handlePlaceBet, handleBetTypeChange);
+}
+
+function handleOddSelection(matchId, selectionName, oddValue, marketType = 'winner') {
+    const existingIndex = state.bets.findIndex(b => b.matchId === matchId && b.selectionName === selectionName);
+
+    if (existingIndex >= 0) {
+        state.bets.splice(existingIndex, 1);
+    } else {
+        const betForSameMatchIndex = state.bets.findIndex(b => b.matchId === matchId);
+        if (betForSameMatchIndex >= 0) {
+            state.bets.splice(betForSameMatchIndex, 1);
+        }
+        const match = matches.find(m => m.id === matchId);
+        state.bets.push({
+            matchId,
+            matchStr: `${match.homeTeam} vs ${match.awayTeam}`,
+            selectionName,
+            odd: oddValue,
+            marketType,
+            stake: 0
+        });
+    }
+
+    if (state.view === 'home') {
+        renderMatchList(matches, state.currentJornada, handleOddSelection, state.bets, handleJornadaChange, handleMatchClick);
+    } else if (state.view === 'match') {
+        const match = matches.find(m => m.id === state.currentMatchId);
+        renderMatchDetail(match, handleOddSelection, state.bets);
+    }
+
+    renderBetSlip(state.bets, state.betType, handleRemoveBet, handlePlaceBet, handleBetTypeChange);
+}
+
+function handleRemoveBet(matchId) {
+    state.bets = state.bets.filter(b => b.matchId !== matchId);
+
+    if (state.view === 'home') renderMatchList(matches, state.currentJornada, handleOddSelection, state.bets, handleJornadaChange, handleMatchClick);
+    else if (state.view === 'match') {
+        const match = matches.find(m => m.id === state.currentMatchId);
+        if (match) renderMatchDetail(match, handleOddSelection, state.bets);
+    }
+    renderBetSlip(state.bets, state.betType, handleRemoveBet, handlePlaceBet, handleBetTypeChange);
+}
+
+function handlePlaceBet(totalStake) {
+    const user = state.users[state.currentUser];
+    if (state.bets.length === 0) return alert("Selecciona al menos una apuesta.");
+    if (totalStake > user.balance) return alert("Saldo insuficiente.");
+    if (totalStake <= 0) return alert("Introduce una cantidad válida.");
+
+    user.balance -= totalStake;
+
+    if (state.betType === 'simple') {
+        state.bets.forEach(bet => {
+            if (bet.stake > 0) {
+                user.betHistory.push({
+                    type: 'simple',
+                    timestamp: new Date().toISOString(),
+                    stake: bet.stake,
+                    potentialReturn: bet.stake * bet.odd,
+                    selections: [bet]
+                });
+            }
+        });
+    } else {
+        const combinedOdd = state.bets.reduce((acc, b) => acc * b.odd, 1);
+        user.betHistory.push({
+            type: 'combined',
+            timestamp: new Date().toISOString(),
+            stake: totalStake,
+            potentialReturn: totalStake * combinedOdd,
+            selections: [...state.bets]
+        });
+    }
+
+    alert(`¡Apuesta realizada! Has apostado ${totalStake}€.`);
+    state.bets = [];
+    saveData();
+    updateBalanceDisplay(user.balance);
+    handleRouting();
+}
+</script>
+</body>
+</html>
